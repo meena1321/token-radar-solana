@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOKEN RADAR // SOLANA</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <h1>TOKEN RADAR <span class="accent">// SOLANA</span></h1>
+    <div class="header-meta">
+      <span id="live-status" class="live-status">● LIVE</span>
+      <span id="data-through">Data through —</span>
+      <span id="scored-ago">Scored —</span>
+      <span class="credit">Data by CoinGecko API</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="kpi-strip" aria-label="Coverage">
+    <div class="kpi"><span class="kpi-value" id="kpi-scored">—</span><span class="kpi-label">Pools scored</span></div>
+    <div class="kpi"><span class="kpi-value" id="kpi-live">—</span><span class="kpi-label">Live-window pools</span></div>
+    <div class="kpi"><span class="kpi-value ok" id="kpi-ok">—</span><span class="kpi-label">OK</span></div>
+    <div class="kpi"><span class="kpi-value caution" id="kpi-caution">—</span><span class="kpi-label">CAUTION</span></div>
+    <div class="kpi"><span class="kpi-value danger" id="kpi-danger">—</span><span class="kpi-label">DANGER</span></div>
+    <div class="kpi"><span class="kpi-value danger" id="kpi-alerts">—</span><span class="kpi-label">Rug alerts</span></div>
+  </section>
+
+  <p id="early-detection" class="evidence-line" hidden></p>
+
+  <section class="panel alerts-panel" aria-label="Rug alerts">
+    <h2>Rug-in-progress alerts</h2>
+    <div id="alerts-list"></div>
+  </section>
+
+  <section class="panel" aria-label="Top ranked pools">
+    <div class="panel-head">
+      <h2>Top ranked pools</h2>
+      <div class="controls">
+        <label>Verdict
+          <select id="verdict-filter">
+            <option value="ALL">ALL</option>
+            <option value="OK">OK</option>
+            <option value="CAUTION">CAUTION</option>
+          </select>
+        </label>
+        <label>Search
+          <input id="search" type="search" placeholder="name or address…">
+        </label>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>Rank</th><th>Pool / DEX</th><th>Signal</th><th>Safety</th>
+          <th>Verdict</th><th>Reserve</th><th>Vol h1</th><th>1h Δ%</th><th>Reasons</th>
+        </tr></thead>
+        <tbody id="pools-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel risky-panel" aria-label="Risky pools">
+    <h2>Risky — DANGER pools (excluded from the top rankings)</h2>
+    <p class="muted">These pools failed the safety screen. They are quarantined here, never ranked above.</p>
+    <div id="risky-list"></div>
+  </section>
+</main>
+
+<footer>
+  <p><strong>Scoring legend:</strong>
+    Safety 70–100 = <span class="ok">OK</span> ·
+    Safety 40–69 = <span class="caution">CAUTION</span> (safety below 70) ·
+    Safety below 40 = <span class="danger">DANGER</span>.
+    A pool is also DANGER regardless of score when a honeypot pattern
+    (HONEYPOT_SUSPECT) or a severe reserve drain (RESERVE_DRAIN_SEVERE) is detected.
+    Signal and Safety are both shown on an explicit 0–100 scale.</p>
+  <p>Analytics only — not financial advice.</p>
+  <p class="credit">Data by CoinGecko API</p>
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
