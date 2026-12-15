@@ -5,73 +5,772 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TOKEN RADAR // SOLANA</title>
 <style>:root{
-  --bg:#0b0f14; --surface:#121821; --border:#1e293b;
-  --text:#e2e8f0; --muted:#94a3b8;
-  --ok:#10b981; --caution:#f59e0b; --danger:#ef4444;
+  --bg:#070a0f;
+  --surface:#101620;
+  --surface-2:#151d2a;
+  --surface-hover:#182232;
+  --border:rgba(148,163,184,0.14);
+  --border-strong:rgba(148,163,184,0.26);
+  --text:#f1f5f9;
+  --text-2:#cbd5e1;
+  --muted:#94a3b8;
+  --ok:#10b981;
+  --ok-bright:#34d399;
+  --ok-soft:rgba(16,185,129,0.14);
+  --caution:#f59e0b;
+  --caution-bright:#fbbf24;
+  --caution-soft:rgba(245,158,11,0.14);
+  --danger:#ef4444;
+  --danger-bright:#f87171;
+  --danger-soft:rgba(239,68,68,0.14);
+  --signal:#38bdf8;
+  --signal-2:#818cf8;
+  --radius:12px;
+  --radius-sm:8px;
+  --shadow-card:0 1px 2px rgba(0,0,0,0.35),0 8px 24px rgba(0,0,0,0.24),inset 0 1px 0 rgba(255,255,255,0.04);
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);
+html{color-scheme:dark;overflow-x:clip}
+body{
+  margin:0;
+  min-height:100vh;
+  overflow-x:clip;
+  background:
+    radial-gradient(ellipse 80% 420px at 50% -120px, rgba(16,185,129,0.11), transparent 70%),
+    radial-gradient(ellipse 55% 320px at 88% -80px, rgba(56,189,248,0.08), transparent 70%),
+    var(--bg);
+  color:var(--text);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  font-variant-numeric:tabular-nums}
-.site-header{position:sticky;top:0;z-index:10;background:var(--surface);
-  border-bottom:1px solid var(--border)}
-.header-inner{max-width:1200px;margin:0 auto;padding:12px 16px;
-  display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between}
-h1{font-size:20px;letter-spacing:.08em;margin:0}
-h1 .accent{color:var(--ok)}
-.header-meta{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:13px}
-.live-status{color:var(--ok)}
-.credit{color:var(--muted)}
-main{max-width:1200px;margin:0 auto;padding:16px}
-.kpi-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
-.kpi{background:var(--surface);border:1px solid var(--border);border-radius:8px;
-  padding:10px 12px;display:flex;flex-direction:column}
-.kpi-value{font-size:22px;font-weight:700}
-.kpi-label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
-.ok{color:var(--ok)} .caution{color:var(--caution)} .danger{color:var(--danger)}
-.evidence-line{background:var(--surface);border:1px solid var(--border);
-  border-left:3px solid var(--ok);border-radius:8px;padding:10px 12px}
-.panel{background:var(--surface);border:1px solid var(--border);border-radius:8px;
-  padding:14px;margin-bottom:16px}
-.panel h2{margin:0 0 10px;font-size:16px}
-.panel-head{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
-.controls{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
-.controls select,.controls input{background:var(--bg);color:var(--text);
-  border:1px solid var(--border);border-radius:6px;padding:6px 8px}
-.alerts-panel{border-left:3px solid var(--danger)}
-.alert-row{border-top:1px solid var(--border);padding:8px 0;font-size:14px}
-.alert-row:first-of-type{border-top:none}
-.alert-drop{color:var(--danger);font-weight:700}
-.sev{font-size:11px;font-weight:700;padding:2px 6px;border-radius:4px;
-  background:var(--danger);color:#fff;letter-spacing:.04em}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{padding:8px;text-align:left;border-top:1px solid var(--border);vertical-align:top}
-thead th{border-top:none;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
-.bar{height:6px;background:var(--border);border-radius:3px;margin-top:4px;min-width:70px}
-.bar-fill{height:100%;border-radius:3px;background:var(--ok)}
-.bar-fill.safety-caution{background:var(--caution)} .bar-fill.safety-danger{background:var(--danger)}
-.badge{font-size:11px;font-weight:700;padding:2px 7px;border-radius:4px;color:#0b0f14}
-.badge-OK{background:var(--ok)} .badge-CAUTION{background:var(--caution)} .badge-DANGER{background:var(--danger);color:#fff}
-.pill{font-size:10px;font-weight:700;padding:1px 5px;border-radius:4px;
-  border:1px solid var(--caution);color:var(--caution);margin-left:6px}
-.muted{color:var(--muted)} .small{font-size:12px}
-.reasons{font-size:13px;min-width:220px}
-.flag{color:var(--danger)}
-.drawer{background:var(--bg);border:1px solid var(--border);border-radius:6px;
-  padding:8px;margin-top:6px;font-size:12px;white-space:pre-wrap;word-break:break-word}
-button.expand{background:none;border:1px solid var(--border);color:var(--text);
-  border-radius:6px;padding:3px 8px;cursor:pointer;font-size:12px;margin-top:4px}
-.risky-panel{border:1px solid var(--danger)}
-.risky-item{border-top:1px solid var(--border);padding:10px 0}
-.risky-item:first-of-type{border-top:none}
-footer{max-width:1200px;margin:0 auto;padding:8px 16px 28px;color:var(--muted);font-size:13px}
+  font-variant-numeric:tabular-nums;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:rgba(56,189,248,0.28);color:#fff}
+:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+
+/* Scrollbars */
+*{scrollbar-width:thin;scrollbar-color:rgba(148,163,184,0.28) transparent}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(148,163,184,0.24);border-radius:999px;border:2px solid transparent;background-clip:content-box}
+::-webkit-scrollbar-thumb:hover{background:rgba(148,163,184,0.42);border:2px solid transparent;background-clip:content-box}
+
+/* Snapshot banner */
+.snapshot-banner{
+  background:linear-gradient(90deg, rgba(180,83,9,0.18), rgba(124,45,18,0.32), rgba(180,83,9,0.18));
+  border-bottom:1px solid rgba(245,158,11,0.28);
+  color:#fde68a;
+  text-align:center;
+  padding:7px 14px;
+  font-size:12.5px;
+  font-weight:500;
+  letter-spacing:0.01em;
+}
+
+/* Header / Hero */
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(9,13,20,0.84);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+  box-shadow:0 4px 24px rgba(0,0,0,0.35);
+}
+.site-header::after{
+  content:"";
+  position:absolute;
+  left:0;right:0;bottom:-1px;height:1px;
+  background:linear-gradient(90deg, transparent, rgba(16,185,129,0.45) 30%, rgba(56,189,248,0.45) 70%, transparent);
+  pointer-events:none;
+}
+.header-inner{
+  max-width:1280px;
+  margin:0 auto;
+  padding:14px 20px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px 24px;
+  align-items:center;
+  justify-content:space-between;
+}
+.brand{display:flex;flex-direction:column;gap:3px;min-width:0}
+.brand-row{display:flex;align-items:center;gap:10px}
+.brand-mark{
+  width:28px;height:28px;
+  border-radius:8px;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg, rgba(16,185,129,0.22), rgba(56,189,248,0.18));
+  border:1px solid rgba(16,185,129,0.35);
+  color:var(--ok-bright);
+  flex-shrink:0;
+  box-shadow:0 0 18px rgba(16,185,129,0.18);
+}
+h1{
+  font-size:clamp(18px,2.2vw,22px);
+  font-weight:800;
+  letter-spacing:.08em;
+  margin:0;
+  line-height:1.15;
+  color:#f8fafc;
+}
+h1 .accent{
+  background:linear-gradient(90deg, var(--ok-bright), var(--signal));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.subtitle{
+  margin:0;
+  font-size:12.5px;
+  color:var(--muted);
+  letter-spacing:0.01em;
+}
+.header-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 10px;
+  align-items:center;
+  color:var(--muted);
+  font-size:12.5px;
+}
+.header-meta > span{
+  padding:4px 9px;
+  border-radius:999px;
+  background:rgba(255,255,255,0.03);
+  border:1px solid var(--border);
+  white-space:nowrap;
+}
+.live-status{
+  color:var(--ok-bright) !important;
+  background:var(--ok-soft) !important;
+  border-color:rgba(16,185,129,0.34) !important;
+  font-weight:600;
+  letter-spacing:0.04em;
+}
+.credit{color:var(--text-2) !important}
+
+/* Main container */
+main{max-width:1280px;margin:0 auto;padding:20px 20px 24px}
+
+/* KPI Strip */
+.kpi-section{margin-bottom:16px}
+.kpi-strip{
+  display:grid;
+  grid-template-columns:repeat(6, minmax(0, 1fr));
+  gap:12px;
+  margin-bottom:12px;
+}
+.kpi{
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(180deg, rgba(255,255,255,0.035) 0%, rgba(255,255,255,0.008) 100%), var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:14px 16px 15px;
+  display:flex;
+  flex-direction:column-reverse;
+  justify-content:space-between;
+  gap:8px;
+  box-shadow:var(--shadow-card);
+  transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.kpi::before{
+  content:"";
+  position:absolute;
+  top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg, rgba(148,163,184,0.5), rgba(148,163,184,0.1));
+}
+.kpi:hover{
+  transform:translateY(-2px);
+  border-color:var(--border-strong);
+  box-shadow:0 12px 28px rgba(0,0,0,0.42),inset 0 1px 0 rgba(255,255,255,0.06);
+}
+.kpi-scored::before{background:linear-gradient(90deg, var(--signal-2), var(--signal))}
+.kpi-live::before{background:linear-gradient(90deg, var(--signal), #60a5fa)}
+.kpi-ok::before{background:linear-gradient(90deg, var(--ok), var(--ok-bright))}
+.kpi-caution::before{background:linear-gradient(90deg, #d97706, var(--caution-bright))}
+.kpi-danger::before,.kpi-alerts::before{background:linear-gradient(90deg, #dc2626, var(--danger-bright))}
+
+.kpi-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.kpi-icon{
+  width:16px;height:16px;
+  color:var(--muted);
+  opacity:0.8;
+  flex-shrink:0;
+}
+.kpi-ok .kpi-icon{color:var(--ok-bright)}
+.kpi-caution .kpi-icon{color:var(--caution-bright)}
+.kpi-danger .kpi-icon,.kpi-alerts .kpi-icon{color:var(--danger-bright)}
+.kpi-live .kpi-icon{color:var(--signal)}
+.kpi-scored .kpi-icon{color:#a5b4fc}
+
+.kpi-label{
+  color:var(--muted);
+  font-size:11px;
+  font-weight:600;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+}
+.kpi-value{
+  font-size:clamp(26px, 2.7vw, 36px);
+  font-weight:700;
+  line-height:1.05;
+  letter-spacing:-0.025em;
+  color:#f8fafc;
+}
+.ok{color:var(--ok-bright)}
+.caution{color:var(--caution-bright)}
+.danger{color:var(--danger-bright)}
+
+/* Verdict distribution bar */
+.dist-card{
+  background:linear-gradient(180deg, rgba(255,255,255,0.025), transparent), var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:12px 16px;
+  box-shadow:var(--shadow-card);
+}
+.dist-head{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px 16px;
+  margin-bottom:9px;
+}
+.dist-title{
+  font-size:11px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:0.09em;
+  color:var(--muted);
+}
+.dist-legend{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 16px;
+  font-size:12px;
+  color:var(--text-2);
+}
+.dist-legend-item{display:inline-flex;align-items:center;gap:6px}
+.dist-dot{width:8px;height:8px;border-radius:999px;display:inline-block}
+.dist-dot-ok{background:var(--ok)}
+.dist-dot-caution{background:var(--caution)}
+.dist-dot-danger{background:var(--danger)}
+.dist-bar{
+  height:10px;
+  border-radius:999px;
+  background:rgba(148,163,184,0.1);
+  overflow:hidden;
+  display:flex;
+  border:1px solid rgba(255,255,255,0.04);
+}
+.dist-seg{height:100%;transition:opacity .15s ease}
+.dist-seg-ok{width:88.2%;background:linear-gradient(90deg, #059669, var(--ok-bright));border-right:2px solid var(--surface)}
+.dist-seg-caution{width:10.3%;background:linear-gradient(90deg, #d97706, var(--caution-bright));border-right:2px solid var(--surface)}
+.dist-seg-danger{width:1.4%;min-width:5px;background:linear-gradient(90deg, #dc2626, var(--danger-bright))}
+
+/* Early-detection highlight callout */
+.evidence-line{
+  position:relative;
+  margin:0 0 18px;
+  padding:14px 18px;
+  border-radius:var(--radius);
+  background:
+    radial-gradient(circle at 0% 50%, rgba(16,185,129,0.16), transparent 55%),
+    linear-gradient(90deg, rgba(16,185,129,0.10), rgba(56,189,248,0.05) 60%, rgba(16,22,32,0.95)),
+    var(--surface);
+  border:1px solid rgba(16,185,129,0.34);
+  border-left:4px solid var(--ok-bright);
+  box-shadow:0 4px 24px rgba(16,185,129,0.10), inset 0 1px 0 rgba(255,255,255,0.05);
+  color:#f8fafc;
+  font-size:14.5px;
+  font-weight:500;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px;
+}
+.evidence-line[hidden]{display:none}
+.evidence-line::before{
+  content:"HEADLINE PROOF";
+  display:inline-flex;
+  align-items:center;
+  padding:3px 9px;
+  border-radius:999px;
+  font-size:10.5px;
+  font-weight:700;
+  letter-spacing:0.09em;
+  color:var(--ok-bright);
+  background:rgba(16,185,129,0.16);
+  border:1px solid rgba(16,185,129,0.38);
+  flex-shrink:0;
+}
+
+/* Panels & Section Headings */
+.panel{
+  background:linear-gradient(180deg, rgba(255,255,255,0.022) 0%, transparent 120px), var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:18px;
+  margin-bottom:18px;
+  box-shadow:var(--shadow-card);
+}
+.panel-head{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px 16px;
+  justify-content:space-between;
+  align-items:flex-end;
+  margin-bottom:14px;
+}
+.panel-title{display:flex;flex-direction:column;gap:3px}
+.eyebrow{
+  font-size:10.5px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:0.11em;
+  color:var(--signal);
+}
+.eyebrow-danger{color:var(--danger-bright)}
+.panel h2{
+  margin:0;
+  font-size:17px;
+  font-weight:700;
+  letter-spacing:-0.01em;
+  color:#f8fafc;
+}
+.panel-sub{margin:-6px 0 14px;font-size:13px}
+.head-pill{
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:0.05em;
+  text-transform:uppercase;
+  padding:4px 10px;
+  border-radius:999px;
+  background:rgba(148,163,184,0.08);
+  border:1px solid var(--border);
+  color:var(--text-2);
+}
+.head-pill-danger{
+  background:var(--danger-soft);
+  border-color:rgba(239,68,68,0.32);
+  color:#fca5a5;
+}
+
+/* Controls */
+.controls{
+  display:flex;
+  gap:10px 14px;
+  flex-wrap:wrap;
+  align-items:center;
+  font-size:12.5px;
+  color:var(--muted);
+}
+.controls label{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  font-weight:600;
+  letter-spacing:0.03em;
+}
+.controls select,.controls input{
+  background:var(--bg);
+  color:var(--text);
+  border:1px solid var(--border-strong);
+  border-radius:var(--radius-sm);
+  padding:7px 10px;
+  font-size:13px;
+  transition:border-color .15s ease, box-shadow .15s ease;
+}
+.controls input{min-width:200px}
+.controls select:hover,.controls input:hover{border-color:rgba(148,163,184,0.45)}
+.controls select:focus,.controls input:focus{
+  outline:none;
+  border-color:var(--signal);
+  box-shadow:0 0 0 3px rgba(56,189,248,0.16);
+}
+
+/* Rug Alerts Panel */
+.alerts-panel{
+  border-color:rgba(239,68,68,0.28);
+  border-left:4px solid var(--danger);
+}
+#alerts-list{
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:10px;
+}
+#alerts-list > p{grid-column:1 / -1;margin:0}
+.alert-row{
+  background:linear-gradient(180deg, rgba(239,68,68,0.055), rgba(15,20,28,0.65));
+  border:1px solid rgba(239,68,68,0.18);
+  border-radius:var(--radius-sm);
+  padding:10px 12px;
+  font-size:13px;
+  line-height:1.45;
+  color:var(--text-2);
+  overflow-wrap:anywhere;
+  transition:border-color .15s ease, background .15s ease;
+}
+.alert-row:hover{
+  border-color:rgba(239,68,68,0.36);
+  background:linear-gradient(180deg, rgba(239,68,68,0.09), rgba(18,24,34,0.85));
+}
+.alert-row strong{color:#f8fafc;font-weight:600;margin:0 4px}
+.alert-row .muted{font-size:12px}
+.alert-drop{
+  display:inline-block;
+  margin:4px 6px 2px 0;
+  padding:1px 7px;
+  border-radius:4px;
+  background:rgba(239,68,68,0.16);
+  border:1px solid rgba(239,68,68,0.3);
+  color:#fca5a5;
+  font-weight:700;
+  font-size:12.5px;
+}
+.sev{
+  display:inline-block;
+  font-size:10.5px;
+  font-weight:700;
+  padding:2px 7px;
+  border-radius:999px;
+  background:rgba(239,68,68,0.2);
+  border:1px solid rgba(239,68,68,0.45);
+  color:#fecaca;
+  letter-spacing:.05em;
+  vertical-align:middle;
+}
+
+/* Table */
+.table-wrap{
+  overflow:auto;
+  max-height:74vh;
+  border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+  background:rgba(7,10,15,0.45);
+  -webkit-overflow-scrolling:touch;
+}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px}
+th,td{
+  padding:10px 12px;
+  text-align:left;
+  border-bottom:1px solid var(--border);
+  vertical-align:top;
+}
+tbody tr:last-child td{border-bottom:none}
+thead th{
+  position:sticky;
+  top:0;
+  z-index:5;
+  background:#0e141e;
+  color:var(--muted);
+  font-size:11px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.07em;
+  border-bottom:1px solid var(--border-strong);
+  white-space:nowrap;
+  box-shadow:0 2px 8px rgba(0,0,0,0.35);
+}
+tbody tr:nth-child(even){background:rgba(255,255,255,0.018)}
+tbody tr:hover{background:rgba(56,189,248,0.06)}
+
+/* Right-aligned numeric columns: Reserve (6), Vol h1 (7), 1h delta (8) */
+th:nth-child(6),td:nth-child(6),
+th:nth-child(7),td:nth-child(7),
+th:nth-child(8),td:nth-child(8){
+  text-align:right;
+  white-space:nowrap;
+}
+td:nth-child(6),td:nth-child(7){font-weight:500;color:#e2e8f0}
+
+/* Top 3 Rank Medals (CSS nth-child) */
+td:first-child{
+  text-align:center;
+  font-weight:700;
+  color:var(--muted);
+  white-space:nowrap;
+  width:56px;
+}
+tbody tr:nth-child(1) td:first-child{
+  color:#fbbf24;
+  background:linear-gradient(90deg, rgba(251,191,36,0.14), transparent);
+  box-shadow:inset 3px 0 0 #fbbf24;
+}
+tbody tr:nth-child(1) td:first-child::before{
+  content:"";
+  display:inline-block;
+  width:8px;height:8px;border-radius:50%;
+  margin-right:5px;vertical-align:1px;
+  background:#fbbf24;
+  box-shadow:0 0 8px rgba(251,191,36,0.8);
+}
+tbody tr:nth-child(2) td:first-child{
+  color:#e2e8f0;
+  background:linear-gradient(90deg, rgba(203,213,225,0.11), transparent);
+  box-shadow:inset 3px 0 0 #cbd5e1;
+}
+tbody tr:nth-child(2) td:first-child::before{
+  content:"";
+  display:inline-block;
+  width:8px;height:8px;border-radius:50%;
+  margin-right:5px;vertical-align:1px;
+  background:#cbd5e1;
+  box-shadow:0 0 6px rgba(203,213,225,0.6);
+}
+tbody tr:nth-child(3) td:first-child{
+  color:#fb923c;
+  background:linear-gradient(90deg, rgba(251,146,60,0.12), transparent);
+  box-shadow:inset 3px 0 0 #f97316;
+}
+tbody tr:nth-child(3) td:first-child::before{
+  content:"";
+  display:inline-block;
+  width:8px;height:8px;border-radius:50%;
+  margin-right:5px;vertical-align:1px;
+  background:#f97316;
+  box-shadow:0 0 6px rgba(249,115,22,0.6);
+}
+
+/* Pool cell */
+td:nth-child(2){min-width:180px}
+td:nth-child(2) strong{color:#f8fafc;font-weight:600}
+
+/* Signal vs Safety score cells & bars */
+td:nth-child(3) > div:first-child,
+td:nth-child(4) > div:first-child{
+  font-size:12.5px;
+  font-weight:700;
+  letter-spacing:-0.01em;
+  white-space:nowrap;
+}
+td:nth-child(3) > div:first-child{color:#7dd3fc}
+td:nth-child(4) > div:first-child{color:#f1f5f9}
+
+.bar{
+  height:6px;
+  background:rgba(148,163,184,0.14);
+  border-radius:999px;
+  margin-top:5px;
+  min-width:86px;
+  overflow:hidden;
+}
+.bar-fill{
+  height:100%;
+  border-radius:999px;
+}
+/* Signal hue (cool sky-indigo) */
+td:nth-child(3) .bar-fill{
+  background:linear-gradient(90deg, var(--signal), var(--signal-2));
+  box-shadow:0 0 10px rgba(56,189,248,0.28);
+}
+/* Safety hues (emerald / amber / red) */
+td:nth-child(4) .bar-fill{
+  background:linear-gradient(90deg, #059669, var(--ok-bright));
+}
+.bar-fill.safety-caution{
+  background:linear-gradient(90deg, #d97706, var(--caution-bright)) !important;
+}
+.bar-fill.safety-danger{
+  background:linear-gradient(90deg, #dc2626, var(--danger-bright)) !important;
+}
+
+/* Verdict badges & Trending pill */
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-size:11px;
+  font-weight:700;
+  padding:3px 9px;
+  border-radius:999px;
+  letter-spacing:.05em;
+  white-space:nowrap;
+}
+.badge::before{
+  content:"";
+  width:5px;height:5px;border-radius:50%;
+  background:currentColor;
+}
+.badge-OK{
+  background:var(--ok-soft);
+  color:var(--ok-bright);
+  border:1px solid rgba(16,185,129,0.35);
+}
+.badge-CAUTION{
+  background:var(--caution-soft);
+  color:var(--caution-bright);
+  border:1px solid rgba(245,158,11,0.35);
+}
+.badge-DANGER{
+  background:var(--danger-soft);
+  color:#fca5a5;
+  border:1px solid rgba(239,68,68,0.4);
+}
+.pill{
+  display:inline-block;
+  font-size:10px;
+  font-weight:700;
+  padding:1px 6px;
+  border-radius:999px;
+  background:rgba(245,158,11,0.12);
+  border:1px solid rgba(245,158,11,0.4);
+  color:var(--caution-bright);
+  margin-left:6px;
+  letter-spacing:.04em;
+  vertical-align:middle;
+}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+
+/* Reasons & Drawer */
+.reasons{font-size:12.5px;line-height:1.45;color:var(--text-2);min-width:240px}
+.flag{color:#fca5a5;margin-top:2px}
+.drawer{
+  background:var(--bg);
+  border:1px solid var(--border-strong);
+  border-radius:var(--radius-sm);
+  padding:10px 12px;
+  margin-top:8px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+  font-size:11.5px;
+  line-height:1.5;
+  color:var(--text-2);
+  white-space:pre-wrap;
+  word-break:break-word;
+}
+button.expand{
+  background:rgba(255,255,255,0.03);
+  border:1px solid var(--border-strong);
+  color:var(--text-2);
+  border-radius:999px;
+  padding:3px 10px;
+  cursor:pointer;
+  font-size:11.5px;
+  font-weight:600;
+  margin-top:6px;
+  transition:background .15s ease, border-color .15s ease, color .15s ease;
+}
+button.expand:hover{
+  background:rgba(56,189,248,0.12);
+  border-color:rgba(56,189,248,0.45);
+  color:#fff;
+}
+
+/* Risky DANGER panel */
+.risky-panel{
+  border-color:rgba(239,68,68,0.34);
+  background:linear-gradient(180deg, rgba(239,68,68,0.04) 0%, transparent 140px), var(--surface);
+}
+#risky-list{
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:10px;
+}
+#risky-list > p{grid-column:1 / -1;margin:0}
+.risky-item{
+  background:rgba(7,10,15,0.52);
+  border:1px solid rgba(239,68,68,0.2);
+  border-radius:var(--radius-sm);
+  padding:11px 13px;
+  font-size:13px;
+  line-height:1.45;
+  overflow-wrap:anywhere;
+  transition:border-color .15s ease, background .15s ease;
+}
+.risky-item:hover{
+  border-color:rgba(239,68,68,0.38);
+  background:rgba(239,68,68,0.05);
+}
+.risky-item strong{color:#f8fafc;margin:0 4px}
+.risky-item .small{
+  margin-top:5px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+  font-size:11px;
+  word-break:break-all;
+  opacity:0.85;
+}
+
+/* Footer */
+footer{
+  max-width:1280px;
+  margin:8px auto 0;
+  padding:0 20px 36px;
+  color:var(--muted);
+  font-size:12.5px;
+}
+.footer-card{
+  border-top:1px solid var(--border);
+  padding-top:18px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.footer-legend{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+  padding:12px 14px;
+  margin:0;
+  line-height:1.6;
+  color:var(--text-2);
+}
+.footer-legend strong{color:#f8fafc}
+.footer-bottom{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 16px;
+  justify-content:space-between;
+  align-items:center;
+}
+.footer-bottom p{margin:0}
+
+/* Responsive */
+@media (max-width:1060px){
+  .kpi-strip{grid-template-columns:repeat(3, minmax(0, 1fr))}
+}
+@media (max-width:760px){
+  main{padding:14px 12px 20px}
+  .header-inner{padding:12px}
+  footer{padding:0 12px 28px}
+  .panel{padding:14px}
+  #alerts-list,#risky-list{grid-template-columns:1fr}
+  .controls{width:100%}
+  .controls label{flex:1 1 140px}
+  .controls input{min-width:0;width:100%}
+}
+@media (max-width:520px){
+  .kpi-strip{grid-template-columns:repeat(2, minmax(0, 1fr));gap:10px}
+  .kpi{padding:12px}
+  .kpi-value{font-size:26px}
+  .header-meta > span{font-size:11.5px;padding:3px 8px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important;scroll-behavior:auto !important}
+}
 </style>
 </head>
-<body><div style="background:#7c2d12;color:#fed7aa;text-align:center;padding:6px 10px;font:13px/1.4 system-ui">SNAPSHOT DEMO — data as of 15 Dec 2026, 03:23 PM IST. Live version refreshes automatically.</div>
+<body><div class="snapshot-banner">SNAPSHOT DEMO — data as of 15 Dec 2026, 03:23 PM IST. Live version refreshes automatically.</div>
 <header class="site-header">
   <div class="header-inner">
-    <h1>TOKEN RADAR <span class="accent">// SOLANA</span></h1>
+    <div class="brand">
+      <div class="brand-row">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 12l5-5"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
+        </span>
+        <h1>TOKEN RADAR <span class="accent">// SOLANA</span></h1>
+      </div>
+      <p class="subtitle">Safety-first scoring of new Solana pools · Signal &amp; Safety on an explicit 0–100 scale</p>
+    </div>
     <div class="header-meta">
       <span id="live-status" class="live-status">● LIVE</span>
       <span id="data-through">Data through —</span>
@@ -82,25 +781,88 @@ footer{max-width:1200px;margin:0 auto;padding:8px 16px 28px;color:var(--muted);f
 </header>
 
 <main>
-  <section class="kpi-strip" aria-label="Coverage">
-    <div class="kpi"><span class="kpi-value" id="kpi-scored">—</span><span class="kpi-label">Pools scored</span></div>
-    <div class="kpi"><span class="kpi-value" id="kpi-live">—</span><span class="kpi-label">Live-window pools</span></div>
-    <div class="kpi"><span class="kpi-value ok" id="kpi-ok">—</span><span class="kpi-label">OK</span></div>
-    <div class="kpi"><span class="kpi-value caution" id="kpi-caution">—</span><span class="kpi-label">CAUTION</span></div>
-    <div class="kpi"><span class="kpi-value danger" id="kpi-danger">—</span><span class="kpi-label">DANGER</span></div>
-    <div class="kpi"><span class="kpi-value danger" id="kpi-alerts">—</span><span class="kpi-label">Rug alerts</span></div>
+  <section class="kpi-section" aria-label="Coverage">
+    <div class="kpi-strip">
+      <div class="kpi kpi-scored">
+        <span class="kpi-value" id="kpi-scored">—</span>
+        <div class="kpi-head">
+          <span class="kpi-label">Pools scored</span>
+          <svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        </div>
+      </div>
+      <div class="kpi kpi-live">
+        <span class="kpi-value" id="kpi-live">—</span>
+        <div class="kpi-head">
+          <span class="kpi-label">Live-window pools</span>
+          <svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+      </div>
+      <div class="kpi kpi-ok">
+        <span class="kpi-value ok" id="kpi-ok">—</span>
+        <div class="kpi-head">
+          <span class="kpi-label">OK</span>
+          <svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+        </div>
+      </div>
+      <div class="kpi kpi-caution">
+        <span class="kpi-value caution" id="kpi-caution">—</span>
+        <div class="kpi-head">
+          <span class="kpi-label">CAUTION</span>
+          <svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+      </div>
+      <div class="kpi kpi-danger">
+        <span class="kpi-value danger" id="kpi-danger">—</span>
+        <div class="kpi-head">
+          <span class="kpi-label">DANGER</span>
+          <svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+        </div>
+      </div>
+      <div class="kpi kpi-alerts">
+        <span class="kpi-value danger" id="kpi-alerts">—</span>
+        <div class="kpi-head">
+          <span class="kpi-label">Rug alerts</span>
+          <svg class="kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="dist-card" aria-label="Verdict distribution">
+      <div class="dist-head">
+        <span class="dist-title">Verdict distribution (43,656 OK · 5,120 CAUTION · 696 DANGER)</span>
+        <div class="dist-legend">
+          <span class="dist-legend-item"><span class="dist-dot dist-dot-ok"></span>OK <strong>88.2%</strong></span>
+          <span class="dist-legend-item"><span class="dist-dot dist-dot-caution"></span>CAUTION <strong>10.3%</strong></span>
+          <span class="dist-legend-item"><span class="dist-dot dist-dot-danger"></span>DANGER <strong>1.4%</strong></span>
+        </div>
+      </div>
+      <div class="dist-bar" role="img" aria-label="OK 88.2%, CAUTION 10.3%, DANGER 1.4%">
+        <div class="dist-seg dist-seg-ok" title="OK: 88.2% (43,656)"></div>
+        <div class="dist-seg dist-seg-caution" title="CAUTION: 10.3% (5,120)"></div>
+        <div class="dist-seg dist-seg-danger" title="DANGER: 1.4% (696)"></div>
+      </div>
+    </div>
   </section>
 
   <p id="early-detection" class="evidence-line" hidden></p>
 
   <section class="panel alerts-panel" aria-label="Rug alerts">
-    <h2>Rug-in-progress alerts</h2>
+    <div class="panel-head">
+      <div class="panel-title">
+        <span class="eyebrow eyebrow-danger">Drain Monitor</span>
+        <h2>Rug-in-progress alerts</h2>
+      </div>
+      <span class="head-pill head-pill-danger">Reserve drop feed</span>
+    </div>
     <div id="alerts-list"></div>
   </section>
 
   <section class="panel" aria-label="Top ranked pools">
     <div class="panel-head">
-      <h2>Top ranked pools</h2>
+      <div class="panel-title">
+        <span class="eyebrow">Ranked Universe</span>
+        <h2>Top ranked pools</h2>
+      </div>
       <div class="controls">
         <label>Verdict
           <select id="verdict-filter">
@@ -126,22 +888,32 @@ footer{max-width:1200px;margin:0 auto;padding:8px 16px 28px;color:var(--muted);f
   </section>
 
   <section class="panel risky-panel" aria-label="Risky pools">
-    <h2>Risky — DANGER pools (excluded from the top rankings)</h2>
-    <p class="muted">These pools failed the safety screen. They are quarantined here, never ranked above.</p>
+    <div class="panel-head">
+      <div class="panel-title">
+        <span class="eyebrow eyebrow-danger">Quarantine</span>
+        <h2>Risky — DANGER pools (excluded from the top rankings)</h2>
+      </div>
+      <span class="head-pill head-pill-danger">Safety screen failed</span>
+    </div>
+    <p class="muted panel-sub">These pools failed the safety screen. They are quarantined here, never ranked above.</p>
     <div id="risky-list"></div>
   </section>
 </main>
 
 <footer>
-  <p><strong>Scoring legend:</strong>
-    Safety 70–100 = <span class="ok">OK</span> ·
-    Safety 40–69 = <span class="caution">CAUTION</span> (safety below 70) ·
-    Safety below 40 = <span class="danger">DANGER</span>.
-    A pool is also DANGER regardless of score when a honeypot pattern
-    (HONEYPOT_SUSPECT) or a severe reserve drain (RESERVE_DRAIN_SEVERE) is detected.
-    Signal and Safety are both shown on an explicit 0–100 scale.</p>
-  <p>Analytics only — not financial advice.</p>
-  <p class="credit">Data by CoinGecko API</p>
+  <div class="footer-card">
+    <p class="footer-legend"><strong>Scoring legend:</strong>
+      Safety 70–100 = <span class="ok">OK</span> ·
+      Safety 40–69 = <span class="caution">CAUTION</span> (safety below 70) ·
+      Safety below 40 = <span class="danger">DANGER</span>.
+      A pool is also DANGER regardless of score when a honeypot pattern
+      (HONEYPOT_SUSPECT) or a severe reserve drain (RESERVE_DRAIN_SEVERE) is detected.
+      Signal and Safety are both shown on an explicit 0–100 scale.</p>
+    <div class="footer-bottom">
+      <p>Analytics only — not financial advice.</p>
+      <p class="credit">Data by CoinGecko API</p>
+    </div>
+  </div>
 </footer>
 
 <script>
