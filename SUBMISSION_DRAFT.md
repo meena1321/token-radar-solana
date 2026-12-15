@@ -23,11 +23,10 @@ banner 15 Dec 03:23 PM IST; 14 Dec version kept as
 `index-2026-12-14.html`). Key-leak grep clean (0 matches for CoinGecko
 key / secret patterns, data/ and __pycache__ excluded, no .env files);
 "Data by CoinGecko API" credit present in README and snapshot demo.
-GitHub App installed by user (All repositories) 15 Dec afternoon, but
-repo creation via the integration returned **403 "Resource not
-accessible by integration"** — the empty public repo
-`meena1321/token-radar-solana` must be created manually at
-github.com/new, after which code push + gh-pages demo can proceed.
+Repo created by user and pushed 15 Dec afternoon: public repo
+https://github.com/meena1321/token-radar-solana (main + gh-pages),
+snapshot demo live at https://meena1321.github.io/token-radar-solana/
+(HTTP 200 verified).
 Deadline 15 Dec 23:59 UTC (= 16 Dec 05:29 IST). Use these figures in
 the form — all numbers below are superseded.
 
@@ -100,15 +99,11 @@ ships with plain-language reason lines — the radar explains itself.
 Built in Python (stdlib only), live since 1 Dec: 78,060 snapshots across
 49,472 pools scored. Data by CoinGecko API.
 
-**Links (to fill at submit time):**
-- GitHub repo (public): _pending — create empty public repo
-  `token-radar-solana` at github.com/new (integration cannot create
-  repos, 403 on 15 Dec); expected URL
-  https://github.com/meena1321/token-radar-solana_
-- Live demo: _pending repo creation — snapshot demo will go to the
-  `gh-pages` branch; expected URL
-  https://meena1321.github.io/token-radar-solana/ (Pages may need
-  enabling in repo Settings → Pages → branch `gh-pages`)_
+**Links:**
+- GitHub repo (public): https://github.com/meena1321/token-radar-solana
+- Live demo (static snapshot, gh-pages):
+  https://meena1321.github.io/token-radar-solana/ (HTTP 200 verified
+  15 Dec afternoon)
 - Screenshot/logo: _snapshot demo exists at `snapshot/index.html`;
   fresh screenshots to take from the live dashboard before submit_
 
